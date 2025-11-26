@@ -1,0 +1,23 @@
+[Unit]
+Description=SECURED registry trigger
+After=network.target
+
+[Service]
+
+User=itzortzis
+Group=itzortzis
+
+
+WorkingDirectory=/path_to_project_root
+
+
+ExecStart=/anaconda_root/envs/kafka-env/bin/python /path_to_project_root/kafka_subscriber.py
+
+Type=simple
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
